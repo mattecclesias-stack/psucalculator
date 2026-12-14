@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Wattage Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PC Wattage Calculator</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#developers">Developers</a>
+        <a href="#faqs">FAQs</a>
+    </nav>
+</header>
+
+<main>
+
+    <section id="home">
+        <h2>PSU Power Calculator</h2>
+        <p>Choose your computer parts and calculate the estimated power your PC needs.</p>
+        <a class="button" href="#calculator">Calculate Wattage</a>
+    </section>
+
+    <section id="features">
+        <h2>Website Features</h2>
+        <p>Simple tools to help you check your PC power requirements.</p>
+        <ul>
+            <li><strong>Component Selection:</strong> Choose the parts included in your PC build.</li>
+            <li><strong>Wattage Calculation:</strong> Calculate the estimated power consumption of your parts.</li>
+            <li><strong>PSU Recommendation:</strong> See the recommended power supply capacity for your PC.</li>
+        </ul>
+    </section>
+
+    <section id="calculator">
+        <h2>PC Wattage Calculator</h2>
+        <p>Select each component, then click Calculate Wattage.</p>
+
+        <div class="calc-wrap">
+
+            <div class="form">
+                <h3>Select Your Components</h3>
+
+                <label for="cpu">Processor (CPU)</label>
+                <select id="cpu">
+                    <option value="65">Ryzen 5 / Core i5 - 65W</option>
+                    <option value="105" selected>Ryzen 7 - 105W</option>
+                    <option value="125">Core i7 - 125W</option>
+                    <option value="170">Ryzen 9 - 170W</option>
+                    <option value="250">Core i9 - 250W</option>
+                    <option value="35">Low Power CPU - 35W</option>
+                </select>
+
+                <label for="gpu">Graphics Card (GPU)</label>
+                <select id="gpu">
+                    <option value="75">GTX 1650 - 75W</option>
+                    <option value="115">RTX 3050 - 115W</option>
+                    <option value="160" selected>RTX 2060 - 160W</option>
+                    <option value="200">RTX 3060 - 200W</option>
+                    <option value="220">RTX 4060 Ti - 220W</option>
+                    <option value="285">RTX 4070 - 285W</option>
+                    <option value="320">RTX 4080 - 320W</option>
+                    <option value="450">RTX 4090 - 450W</option>
+                    <option value="0">Integrated Graphics - 0W</option>
+                </select>
+
+                <label for="motherboard">Motherboard</label>
+                <select id="motherboard">
+                    <option value="35">A320 / A520 - 35W</option>
+                    <option value="50" selected>B450 / B550 - 50W</option>
+                    <option value="65">X570 / X670 - 65W</option>
+                    <option value="40">H610 / B660 - 40W</option>
+                    <option value="60">Z690 / Z790 - 60W</option>
+                </select>
+
+                <label for="ram">RAM</label>
+                <select id="ram">
+                    <option value="4">8GB - 4W</option>
+                    <option value="8" selected>16GB - 8W</option>
+                    <option value="12">32GB - 12W</option>
+                    <option value="20">64GB - 20W</option>
+                    <option value="32">128GB - 32W</option>
+                </select>
+
+                <label for="storage">Storage</label>
+                <select id="storage">
+                    <option value="3">NVMe SSD - 3W</option>
+                    <option value="5" selected>SATA SSD - 5W</option>
+                    <option value="8">HDD - 8W</option>
+                    <option value="10">Multiple Drives - 10W</option>
+                </select>
+
+                <label for="fans">Case Fans</label>
+                <select id="fans">
+                    <option value="3">1 Fan - 3W</option>
+                    <option value="6">2 Fans - 6W</option>
+                    <option value="9">3 Fans - 9W</option>
+                    <option value="12" selected>4 Fans - 12W</option>
+                    <option value="18">6 Fans - 18W</option>
+                </select>
+
+                <label for="cooler">CPU Cooler</label>
+                <select id="cooler">
+                    <option value="3">Basic Air Cooler - 3W</option>
+                    <option value="6" selected>Air Cooler - 6W</option>
+                    <option value="10">Advanced Air Cooler - 10W</option>
+                    <option value="15">240mm AIO - 15W</option>
+                    <option value="25">360mm AIO - 25W</option>
+                </select>
+
+                <label for="rgb">RGB Lighting</label>
+                <select id="rgb">
+                    <option value="0">No RGB - 0W</option>
+                    <option value="5">RGB Strips - 5W</option>
+                    <option value="10" selected>RGB Fans / Strips - 10W</option>
+                    <option value="20">Multiple RGB Devices - 20W</option>
+                </select>
+
+                <label for="expansion">Expansion Cards</label>
+                <select id="expansion">
+                    <option value="0">None - 0W</option>
+                    <option value="5" selected>Wi-Fi Card - 5W</option>
+                    <option value="10">Capture Card - 10W</option>
+                    <option value="15">Additional Expansion Cards - 15W</option>
+                </select>
+
+                <label for="psu">Your Current PSU</label>
+                <select id="psu">
+                    <option value="300">300W PSU</option>
+                    <option value="400">400W PSU</option>
+                    <option value="450">450W PSU</option>
+                    <option value="500" selected>500W PSU</option>
+                    <option value="550">550W PSU</option>
+                    <option value="600">600W PSU</option>
+                    <option value="650">650W PSU</option>
+                    <option value="700">700W PSU</option>
+                    <option value="750">750W PSU</option>
+                    <option value="850">850W PSU</option>
+                    <option value="1000">1000W PSU</option>
+                    <option value="1200">1200W PSU</option>
+                </select>
+
+                <button type="button" class="button" onclick="calculateWattage()">Calculate Wattage</button>
+                <button type="button" class="button gray" onclick="resetCalculator()">Reset</button>
+            </div>
+
+
+            <div class="results">
+                <h3>Calculation Results</h3>
+
+                <p>Estimated Total Wattage:</p>
+                <p class="big" id="totalWattage">361 W</p>
+
+                <p>Recommended PSU Capacity:</p>
+                <p class="big" id="recommendedWattage">500 W</p>
+
+                <p>PSU Status:</p>
+                <p id="psuStatus" class="status good">Capacity is sufficient</p>
+                <p id="psuMessage">Your current PSU meets the estimated power requirements of your selected components.</p>
+
+                <p>Current PSU: <strong id="currentPsu">500 W</strong></p>
+                <p>Power Headroom: <strong id="powerHeadroom">139 W</strong></p>
+                <p>Recommended Headroom: <strong>30%</strong></p>
+
+                <p class="note">Note: These results are estimates. Always check the manufacturer's specifications and PSU quality.</p>
+            </div>
+
+        </div>
+
+
+
+    </section>
+
+    <section id="how">
+        <h2>How It Works</h2>
+        <ol>
+            <li><strong>Select Components:</strong> Choose the PC parts you plan to use.</li>
+            <li><strong>Calculate Wattage:</strong> Click the calculate button to get the estimated total.</li>
+            <li><strong>Check the Result:</strong> See the recommended PSU capacity and current PSU status.</li>
+        </ol>
+    </section>
+
+    <section id="developers">
+        <h2>Meet the Developers</h2>
+        <p>The people behind the PC Wattage Calculator.</p>
+
+        <div class="dev">
+            <h3>Ralph D Geray</h3>
+            <p><strong>Frontend Developer</strong> - Responsible for the website's layout and user interface.</p>
+        </div>
+        <div class="dev">
+            <h3>Matthieu Ecclesias M Omolon</h3>
+            <p><strong>JavaScript Developer</strong> - Responsible for the calculator's functions and calculations.</p>
+        </div>
+        <div class="dev">
+            <h3>Akira Jed Albos</h3>
+            <p><strong>Researcher</strong> - Responsible for the website's appearance and user experience.</p>
+        </div>
+        <div class="dev">
+            <h3>Loel M Camba Jr</h3>
+            <p><strong>Researcher</strong> - Responsible for researching PC parts and estimated power usage.</p>
+        </div>
+        <div class="dev">
+            <h3>Cris Anthony Tuñacao </h3>
+            <p><strong>Documentation and Testing</strong> - Responsible for testing and documenting the project.</p>
+        </div>
+    </section>
+
+    <section id="faqs">
+        <h2>Frequently Asked Questions</h2>
+        <p>Click a question to show the answer.</p>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">What is a PC Wattage Calculator?</button>
+            <div class="faq-answer"><p>It is a tool that estimates how much power your computer needs based on its selected components.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">What is a PSU?</button>
+            <div class="faq-answer"><p>PSU stands for Power Supply Unit. It supplies electrical power to your computer's components.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">Why do I need to calculate my PC's wattage?</button>
+            <div class="faq-answer"><p>It helps you choose a suitable power supply and avoid insufficient power capacity.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">How does the calculator recommend a PSU?</button>
+            <div class="faq-answer"><p>It adds the estimated power use of your selected components and adds 30% extra headroom.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">Can I use a PSU with higher wattage?</button>
+            <div class="faq-answer"><p>Yes. A higher wattage PSU can provide more capacity, as long as it is compatible with your PC.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">Does a higher wattage PSU consume more electricity?</button>
+            <div class="faq-answer"><p>No, not automatically. Your PC draws power based on its actual usage.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">Is the calculator 100% accurate?</button>
+            <div class="faq-answer"><p>No. It provides estimates. Actual power use can vary depending on the hardware and workload.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">What is PSU headroom?</button>
+            <div class="faq-answer"><p>It is the extra power capacity available beyond the estimated requirements of your PC.</p></div>
+        </div>
+    </section>
+
+    <section id="start">
+        <h2>Ready to Build Your PC?</h2>
+        <p>Calculate your estimated power requirements.</p>
+        <a class="button" href="#calculator">Start Calculating</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>PC Wattage Calculator</p>
+</footer>
+
+<script>
+// ===== PC WATTAGE CALCULATOR =====
+
+var componentIds = ["cpu", "gpu", "motherboard", "ram", "storage", "fans", "cooler", "rgb", "expansion"];
+var psuSizes = [300, 400, 450, 500, 550, 600, 650, 700, 750, 850, 1000, 1200];
+
+function getRecommendedPsu(watts) {
+    for (var i = 0; i < psuSizes.length; i++) {
+        if (psuSizes[i] >= watts) {
+            return psuSizes[i];
+        }
+    }
+    return Math.ceil(watts / 50) * 50;
+}
+
+function calculateWattage() {
+    // 1. Add all the component watts
+    var total = 0;
+    for (var i = 0; i < componentIds.length; i++) {
+        total = total + parseInt(document.getElementById(componentIds[i]).value, 10);
+    }
+
+    // 2. Add 30% headroom and get the recommended PSU
+    var withHeadroom = total * 1.3;
+    var recommended = getRecommendedPsu(withHeadroom);
+
+    // 3. Compare with current PSU
+    var currentPsu = parseInt(document.getElementById("psu").value, 10);
+    var headroom = currentPsu - total;
+
+    // 4. Show the numbers
+    document.getElementById("totalWattage").innerHTML = total + " W";
+    document.getElementById("recommendedWattage").innerHTML = recommended + " W";
+    document.getElementById("currentPsu").innerHTML = currentPsu + " W";
+    document.getElementById("powerHeadroom").innerHTML = headroom + " W";
+
+    // 5. Show the status
+    var statusEl = document.getElementById("psuStatus");
+    var messageEl = document.getElementById("psuMessage");
+
+    if (currentPsu >= withHeadroom) {
+        statusEl.className = "status good";
+        statusEl.innerHTML = "Capacity is sufficient";
+        messageEl.innerHTML = "Your current PSU meets the estimated power requirements of your selected components.";
+    } else if (currentPsu >= total) {
+        statusEl.className = "status warning";
+        statusEl.innerHTML = "Capacity is low";
+        messageEl.innerHTML = "Your PSU can power these parts, but it does not have the recommended 30% headroom. Consider upgrading to at least " + recommended + " W.";
+    } else {
+        statusEl.className = "status danger";
+        statusEl.innerHTML = "Capacity is not enough";
+        messageEl.innerHTML = "Your current PSU is not enough for the selected components. Upgrade to at least " + recommended + " W.";
+    }
+}
+
+function resetCalculator() {
+    var ids = componentIds.concat(["psu"]);
+    for (var i = 0; i < ids.length; i++) {
+        var select = document.getElementById(ids[i]);
+        select.selectedIndex = 0;
+        for (var j = 0; j < select.options.length; j++) {
+            if (select.options[j].defaultSelected) {
+                select.selectedIndex = j;
+                break;
+            }
+        }
+    }
+    calculateWattage();
+}
+
+// ===== FAQ =====
+
+function toggleFaq(button) {
+    var answer = button.nextElementSibling;
+    var wasOpen = answer.classList.contains("show-answer");
+
+    // close all answers
+    var all = document.querySelectorAll(".faq-answer");
+    for (var i = 0; i < all.length; i++) {
+        all[i].classList.remove("show-answer");
+    }
+
+    // open the clicked one (unless it was already open)
+    if (!wasOpen) {
+        answer.classList.add("show-answer");
+    }
+}
+
+// Show correct results when the page loads
+calculateWattage();
+
+</script>
+</body>
+</html>
